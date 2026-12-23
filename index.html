@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ArtGuessr</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Start screen -->
+  <section id="screen-start" class="screen active">
+    <div class="start-card">
+      <h1>Art<span>Guessr</span></h1>
+      <p class="tagline">Five masterpieces. Guess <em>where</em> and <em>when</em> each was created.</p>
+      <ul class="rules">
+        <li>Up to <b>5,000</b> points for location</li>
+        <li>Up to <b>5,000</b> points for year</li>
+        <li><b>50,000</b> points possible per game</li>
+      </ul>
+      <button id="btn-start" class="btn primary">Play</button>
+      <p id="best-score" class="best"></p>
+    </div>
+  </section>
+
+  <!-- Game screen -->
+  <section id="screen-game" class="screen">
+    <header class="topbar">
+      <div class="logo">Art<span>Guessr</span></div>
+      <div class="stat"><span class="label">Round</span><span id="round-num">1/5</span></div>
+      <div class="stat"><span class="label">Score</span><span id="total-score">0</span></div>
+    </header>
+
+    <main class="game">
+      <div class="art-wrap">
+        <div id="art-loading" class="loading">Fetching artwork…</div>
+        <img id="art-img" alt="Mystery artwork" title="Click to enlarge">
+        <button id="btn-zoom" class="zoom-btn" title="Enlarge">⤢</button>
+      </div>
+
+      <div class="panel">
+        <div id="map" class="map"></div>
+        <div class="year-row">
+          <label for="year-slider">Year</label>
+          <input id="year-slider" type="range" min="1400" max="2000" value="1700">
+          <input id="year-input" type="number" min="1400" max="2000" value="1700">
+        </div>
+        <button id="btn-guess" class="btn primary" disabled>Place a pin on the map</button>
+      </div>
+    </main>
+  </section>
+
+  <!-- Round result screen -->
+  <section id="screen-result" class="screen">
+    <div class="result">
+      <div id="result-map" class="map result-map"></div>
+      <div class="result-info">
+        <div class="result-art">
+          <img id="result-img" alt="">
+          <div>
+            <h2 id="res-title"></h2>
+            <p id="res-artist" class="muted"></p>
+            <p id="res-meta"></p>
+          </div>
+        </div>
+        <div class="scores">
+          <div class="score-box">
+            <span class="label">Location</span>
+            <span id="res-dist" class="big"></span>
+            <div class="bar"><div id="bar-loc"></div></div>
+            <span id="res-loc-score" class="pts"></span>
+          </div>
+          <div class="score-box">
+            <span class="label">Year</span>
+            <span id="res-year" class="big"></span>
+            <div class="bar"><div id="bar-year"></div></div>
+            <span id="res-year-score" class="pts"></span>
+          </div>
+        </div>
+        <p class="round-total">Round score: <b id="res-round"></b> / 10,000</p>
+        <button id="btn-next" class="btn primary">Next round</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final screen -->
+  <section id="screen-final" class="screen">
+    <div class="final-card">
+      <h2>Final score</h2>
+      <div id="final-score" class="final-score"></div>
+      <p id="final-rank" class="muted"></p>
+      <table class="breakdown">
+        <thead><tr><th>Artwork</th><th>Location</th><th>Year</th><th>Total</th></tr></thead>
+        <tbody id="breakdown-body"></tbody>
+      </table>
+      <button id="btn-again" class="btn primary">Play again</button>
+    </div>
+  </section>
+
+  <div id="lightbox" class="lightbox" hidden><img id="lightbox-img" alt=""></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="artworks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
