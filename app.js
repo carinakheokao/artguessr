@@ -85,9 +85,7 @@ function initMaps() {
     state.guess = e.latlng.wrap();
     if (guessMarker) guessMarker.setLatLng(e.latlng);
     else guessMarker = L.marker(e.latlng, { icon: pinIcon("guess") }).addTo(guessMap);
-    const btn = $("btn-guess");
-    btn.disabled = false;
-    btn.textContent = "Guess";
+    updateGuessButton();
   });
 
   resultMap = L.map("result-map", { worldCopyJump: true, minZoom: 1 }).setView([30, 10], 2);
@@ -96,6 +94,17 @@ function initMaps() {
 }
 
 // ---------- Screens ----------
+
+// Guessing needs both a pin on the map and a loaded artwork.
+function artReady() {
+  return $("art-img").classList.contains("ready");
+}
+
+function updateGuessButton() {
+  const btn = $("btn-guess");
+  btn.disabled = !(state.guess && artReady());
+  btn.textContent = !artReady() ? "Loading artwork…" : state.guess ? "Guess" : "Place a pin on the map";
+}
 
 function show(id) {
   document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === id));
@@ -127,13 +136,11 @@ async function loadRound() {
   guessMap.setView([30, 10], 2);
   setYear(1700);
 
-  const btn = $("btn-guess");
-  btn.disabled = true;
-  btn.textContent = "Place a pin on the map";
   $("round-num").textContent = `${state.round + 1}/${ROUNDS}`;
 
   const img = $("art-img");
   img.classList.remove("ready");
+  updateGuessButton();
   $("art-loading").hidden = false;
   $("art-loading").textContent = "Fetching artwork…";
 
@@ -145,6 +152,7 @@ async function loadRound() {
       img.src = src;
       img.classList.add("ready");
       $("art-loading").hidden = true;
+      updateGuessButton();
       prefetchNext();
       return;
     } catch (err) {
@@ -169,7 +177,7 @@ function setYear(y) {
 }
 
 function submitGuess() {
-  if (!state.guess) return;
+  if (!state.guess || !artReady()) return;
   const art = state.queue[state.round];
   const guessYear = setYear(Number($("year-input").value) || 1700);
   const km = haversineKm(state.guess, art);
@@ -307,7 +315,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") $("lightbox").hidden = true;
     if (e.key === "Enter" && e.target.tagName !== "BUTTON") {
-      if ($("screen-game").classList.contains("active") && state.guess) submitGuess();
+      if ($("screen-game").classList.contains("active")) submitGuess();
       else if ($("screen-result").classList.contains("active")) nextRound();
     }
   });

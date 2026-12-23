@@ -37,13 +37,9 @@ const ARTWORKS = [
   { wiki: "The Gleaners", title: "The Gleaners", artist: "Jean-François Millet", year: 1857, place: "Barbizon, France", lat: 48.4448, lng: 2.6011 },
   { wiki: "Ivan the Terrible and His Son Ivan", title: "Ivan the Terrible and His Son Ivan", artist: "Ilya Repin", year: 1885, yearLabel: "1883–1885", place: "Saint Petersburg, Russia", lat: 59.9343, lng: 30.3351 },
   { wiki: "Barge Haulers on the Volga", title: "Barge Haulers on the Volga", artist: "Ilya Repin", year: 1872, yearLabel: "1870–1873", place: "Saint Petersburg, Russia", lat: 59.9343, lng: 30.3351 },
-  { wiki: "Christina's World", title: "Christina's World", artist: "Andrew Wyeth", year: 1948, place: "Cushing, Maine, USA", lat: 43.9895, lng: -69.2475 },
   { wiki: "Sudden Shower over Shin-Ōhashi bridge and Atake", title: "Sudden Shower over Shin-Ōhashi Bridge and Atake", artist: "Utagawa Hiroshige", year: 1857, place: "Edo (Tokyo), Japan", lat: 35.6762, lng: 139.6503 },
-  { wiki: "The Two Fridas", title: "The Two Fridas", artist: "Frida Kahlo", year: 1939, place: "Mexico City, Mexico", lat: 19.4326, lng: -99.1332 },
-  { wiki: "Guernica (Picasso)", title: "Guernica", artist: "Pablo Picasso", year: 1937, place: "Paris, France", lat: 48.8566, lng: 2.3522 },
   { wiki: "Sunflowers (Van Gogh series)", title: "Sunflowers", artist: "Vincent van Gogh", year: 1888, place: "Arles, France", lat: 43.6766, lng: 4.6278 },
   { wiki: "The Sleeping Gypsy", title: "The Sleeping Gypsy", artist: "Henri Rousseau", year: 1897, place: "Paris, France", lat: 48.8566, lng: 2.3522 },
-  { wiki: "The Son of Man", title: "The Son of Man", artist: "René Magritte", year: 1964, place: "Brussels, Belgium", lat: 50.8503, lng: 4.3517 },
   { wiki: "The Ninth Wave", title: "The Ninth Wave", artist: "Ivan Aivazovsky", year: 1850, place: "Saint Petersburg, Russia", lat: 59.9343, lng: 30.3351 },
   { wiki: "The Gross Clinic", title: "The Gross Clinic", artist: "Thomas Eakins", year: 1875, place: "Philadelphia, USA", lat: 39.9526, lng: -75.1652 },
   { wiki: "Watson and the Shark", title: "Watson and the Shark", artist: "John Singleton Copley", year: 1778, place: "London, England", lat: 51.5074, lng: -0.1278 },
@@ -56,4 +52,49 @@ const ARTWORKS = [
   { wiki: "Shearing the Rams", title: "Shearing the Rams", artist: "Tom Roberts", year: 1890, place: "Brocklesby Station, NSW, Australia", lat: -35.82, lng: 146.68 },
   { wiki: "The Blue Boy", title: "The Blue Boy", artist: "Thomas Gainsborough", year: 1770, yearLabel: "c. 1770", place: "London, England", lat: 51.5074, lng: -0.1278 },
   { wiki: "A Bar at the Folies-Bergère", title: "A Bar at the Folies-Bergère", artist: "Édouard Manet", year: 1882, place: "Paris, France", lat: 48.8566, lng: 2.3522 },
+
+  // ---- Beyond the usual canon: more cultures, lesser-known works ----
+
+  // East Asia
+  { wiki: "Mongyudowondo", title: "Dream Journey to the Peach Blossom Land", artist: "An Gyeon", year: 1447, place: "Hanyang (Seoul), Korea", lat: 37.5796, lng: 126.977 },
+  { wiki: "Inwang jesaekdo", title: "Clearing After Rain on Mount Inwang", artist: "Jeong Seon", year: 1751, place: "Hanyang (Seoul), Korea", lat: 37.5796, lng: 126.977 },
+  { wiki: "Red and White Plum Blossoms", title: "Red and White Plum Blossoms", artist: "Ogata Kōrin", year: 1712, yearLabel: "early 18th century", place: "Kyoto, Japan", lat: 35.0116, lng: 135.7681 },
+  { wiki: "Fine Wind, Clear Morning", title: "Fine Wind, Clear Morning (Red Fuji)", artist: "Katsushika Hokusai", year: 1831, yearLabel: "c. 1830–1832", place: "Edo (Tokyo), Japan", lat: 35.6762, lng: 139.6503 },
+  { wiki: "The Dream of the Fisherman's Wife", title: "The Dream of the Fisherman's Wife", artist: "Katsushika Hokusai", year: 1814, place: "Edo (Tokyo), Japan", lat: 35.6762, lng: 139.6503 },
+
+  // South Asia & the Islamic world
+  { wiki: "Hamzanama", title: "Hamzanama", artist: "Mughal court workshop", year: 1570, yearLabel: "c. 1562–1577", place: "Agra, India", lat: 27.1767, lng: 78.0081 },
+  { wiki: "Shahnameh of Shah Tahmasp", title: "The Shahnameh of Shah Tahmasp", artist: "Safavid court painters", year: 1530, yearLabel: "c. 1525–1535", place: "Tabriz, Iran", lat: 38.0962, lng: 46.2738 },
+  { wiki: "Bharat Mata (painting)", title: "Bharat Mata", artist: "Abanindranath Tagore", year: 1905, place: "Calcutta (Kolkata), India", lat: 22.5726, lng: 88.3639 },
+  { wiki: "Three Girls (painting)", title: "Three Girls", artist: "Amrita Sher-Gil", year: 1935, place: "Shimla, India", lat: 31.1048, lng: 77.1734 },
+  { wiki: "The Tortoise Trainer", title: "The Tortoise Trainer", artist: "Osman Hamdi Bey", year: 1906, place: "Istanbul, Turkey", lat: 41.0082, lng: 28.9784 },
+
+  // Southeast Asia & the Pacific
+  { wiki: "Spoliarium", title: "Spoliarium", artist: "Juan Luna", year: 1884, place: "Rome, Italy", lat: 41.9028, lng: 12.4964 },
+  { wiki: "The Arrest of Pangeran Diponegoro", title: "The Arrest of Pangeran Diponegoro", artist: "Raden Saleh", year: 1857, place: "Batavia (Jakarta), Indonesia", lat: -6.2088, lng: 106.8456 },
+  { wiki: "Tahitian Women on the Beach", title: "Tahitian Women on the Beach", artist: "Paul Gauguin", year: 1891, place: "Tahiti, French Polynesia", lat: -17.6509, lng: -149.426 },
+  { wiki: "Golden Summer, Eaglemont", title: "Golden Summer, Eaglemont", artist: "Arthur Streeton", year: 1889, place: "Eaglemont, Victoria, Australia", lat: -37.763, lng: 145.067 },
+
+  // Africa
+  { wiki: "Benin ivory mask", title: "Queen Mother Idia ivory mask", artist: "Edo artists of the Benin court", year: 1520, yearLabel: "early 16th century", place: "Benin City, Nigeria", lat: 6.335, lng: 5.6037 },
+
+  // The Americas
+  { wiki: "Codex Mendoza", title: "Codex Mendoza", artist: "Aztec (Nahua) scribes", year: 1541, yearLabel: "c. 1541", place: "Mexico City, Mexico", lat: 19.4326, lng: -99.1332 },
+  { wiki: "Florentine Codex", title: "Florentine Codex", artist: "Bernardino de Sahagún & Nahua artists", year: 1577, yearLabel: "1545–1577", place: "Tlatelolco (Mexico City), Mexico", lat: 19.4508, lng: -99.1371 },
+  { wiki: "Lienzo de Tlaxcala", title: "Lienzo de Tlaxcala", artist: "Tlaxcalan painters", year: 1552, yearLabel: "mid-16th century", place: "Tlaxcala, Mexico", lat: 19.3139, lng: -98.2404 },
+  { wiki: "Abaporu", title: "Abaporu", artist: "Tarsila do Amaral", year: 1928, place: "São Paulo, Brazil", lat: -23.5505, lng: -46.6333 },
+  { wiki: "Independence or Death", title: "Independence or Death", artist: "Pedro Américo", year: 1888, place: "Florence, Italy", lat: 43.7696, lng: 11.2558 },
+  { wiki: "América Invertida", title: "América Invertida", artist: "Joaquín Torres García", year: 1943, place: "Montevideo, Uruguay", lat: -34.9011, lng: -56.1645 },
+  { wiki: "The Jack Pine", title: "The Jack Pine", artist: "Tom Thomson", year: 1917, yearLabel: "1916–1917", place: "Toronto, Canada", lat: 43.6532, lng: -79.3832 },
+
+  // Europe, off the beaten path
+  { wiki: "Trinity (Andrei Rublev)", title: "Trinity", artist: "Andrei Rublev", year: 1420, yearLabel: "c. 1411–1427", place: "Trinity Lavra, Sergiyev Posad, Russia", lat: 56.3104, lng: 38.1306 },
+  { wiki: "Ghent Altarpiece", title: "The Ghent Altarpiece", artist: "Hubert & Jan van Eyck", year: 1432, yearLabel: "c. 1425–1432", place: "Ghent, Belgium", lat: 51.0543, lng: 3.7174 },
+  { wiki: "Isenheim Altarpiece", title: "The Isenheim Altarpiece", artist: "Matthias Grünewald", year: 1515, yearLabel: "1512–1516", place: "Isenheim, Alsace, France", lat: 47.9167, lng: 7.2667 },
+  { wiki: "Melencolia I", title: "Melencolia I", artist: "Albrecht Dürer", year: 1514, place: "Nuremberg, Germany", lat: 49.4521, lng: 11.0767 },
+  { wiki: "Bridal Procession on the Hardangerfjord", title: "Bridal Procession on the Hardangerfjord", artist: "Hans Gude & Adolph Tidemand", year: 1848, place: "Düsseldorf, Germany", lat: 51.2277, lng: 6.7735 },
+  { wiki: "Ophelia (Millais)", title: "Ophelia", artist: "John Everett Millais", year: 1852, yearLabel: "1851–1852", place: "London, England", lat: 51.5074, lng: -0.1278 },
+  { wiki: "Battle of Grunwald (Matejko)", title: "Battle of Grunwald", artist: "Jan Matejko", year: 1878, place: "Kraków, Poland", lat: 50.0647, lng: 19.945 },
+  { wiki: "Morning in a Pine Forest", title: "Morning in a Pine Forest", artist: "Ivan Shishkin & Konstantin Savitsky", year: 1889, place: "Saint Petersburg, Russia", lat: 59.9343, lng: 30.3351 },
+  { wiki: "The Wounded Angel", title: "The Wounded Angel", artist: "Hugo Simberg", year: 1903, place: "Helsinki, Finland", lat: 60.1699, lng: 24.9384 },
 ];
